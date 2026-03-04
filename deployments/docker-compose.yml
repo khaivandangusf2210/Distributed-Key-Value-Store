@@ -1,0 +1,80 @@
+services:
+  sh0-r1:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    command: ["-config", "/app/configs/cluster.yaml", "-node", "sh0-r1"]
+    volumes:
+      - sh0-r1-data:/var/lib/dkv/sh0-r1
+    ports:
+      - "8001:8001"
+      - "9001:9001"
+      - "10001:10001"
+
+  sh0-r2:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    command: ["-config", "/app/configs/cluster.yaml", "-node", "sh0-r2"]
+    volumes:
+      - sh0-r2-data:/var/lib/dkv/sh0-r2
+    ports:
+      - "8002:8002"
+      - "9002:9002"
+      - "10002:10002"
+
+  sh0-r3:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    command: ["-config", "/app/configs/cluster.yaml", "-node", "sh0-r3"]
+    volumes:
+      - sh0-r3-data:/var/lib/dkv/sh0-r3
+    ports:
+      - "8003:8003"
+      - "9003:9003"
+      - "10003:10003"
+
+  sh1-r1:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    command: ["-config", "/app/configs/cluster.yaml", "-node", "sh1-r1"]
+    volumes:
+      - sh1-r1-data:/var/lib/dkv/sh1-r1
+    ports:
+      - "8101:8101"
+      - "9101:9101"
+      - "10101:10101"
+
+  sh1-r2:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    command: ["-config", "/app/configs/cluster.yaml", "-node", "sh1-r2"]
+    volumes:
+      - sh1-r2-data:/var/lib/dkv/sh1-r2
+    ports:
+      - "8102:8102"
+      - "9102:9102"
+      - "10102:10102"
+
+  sh1-r3:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    command: ["-config", "/app/configs/cluster.yaml", "-node", "sh1-r3"]
+    volumes:
+      - sh1-r3-data:/var/lib/dkv/sh1-r3
+    ports:
+      - "8103:8103"
+      - "9103:9103"
+      - "10103:10103"
+
+volumes:
+  sh0-r1-data:
+  sh0-r2-data:
+  sh0-r3-data:
+  sh1-r1-data:
+  sh1-r2-data:
+  sh1-r3-data:

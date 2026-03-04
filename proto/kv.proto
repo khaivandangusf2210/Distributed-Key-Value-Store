@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package distributedkv.proto;
+
+option go_package = "distributedkv/proto;pb";
+
+service KVService {
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc Put(PutRequest) returns (PutResponse);
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  rpc BatchPut(BatchPutRequest) returns (BatchPutResponse);
+  rpc Scan(ScanRequest) returns (ScanResponse);
+}
+
+enum Consistency {
+  CONSISTENCY_STRONG = 0;
+  CONSISTENCY_STALE_OK = 1;
+}
+
+message KeyValue {
+  string key = 1;
+  bytes value = 2;
+}
+
+message KeyValueVersion {
+  string key = 1;
+  bytes value = 2;
+  uint64 version = 3;
+}
+
+message GetRequest {
+  string key = 1;
+  Consistency consistency = 2;
+}
+
+message GetResponse {
+  bytes value = 1;
+  bool found = 2;
+  uint64 version = 3;
+  string leader_hint = 4;
+}
+
+message PutRequest {
+  string key = 1;
+  bytes value = 2;
+}
+
+message PutResponse {
+  uint64 version = 1;
+  string leader_hint = 2;
+}
+
+message DeleteRequest {
+  string key = 1;
+}
+
+message DeleteResponse {
+  bool deleted = 1;
+  string leader_hint = 2;
+}
+
+message BatchPutRequest {
+  repeated KeyValue items = 1;
+}
+
+message BatchPutResponse {
+  repeated uint64 versions = 1;
+  string leader_hint = 2;
+}
+
+message ScanRequest {
+  string start_key = 1;
+  string end_key = 2;
+  uint32 limit = 3;
+  Consistency consistency = 4;
+}
+
+message ScanResponse {
+  repeated KeyValueVersion items = 1;
+  bool has_more = 2;
+  string next_key = 3;
+  string leader_hint = 4;
+}

@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package distributedkv.proto;
+
+option go_package = "distributedkv/proto;pb";
+
+service AdminService {
+  rpc GetClusterInfo(GetClusterInfoRequest) returns (GetClusterInfoResponse);
+  rpc GetShardMap(GetShardMapRequest) returns (GetShardMapResponse);
+  rpc GetNodeStatus(GetNodeStatusRequest) returns (GetNodeStatusResponse);
+}
+
+message PeerInfo {
+  string node_id = 1;
+  string shard_id = 2;
+  string raft_addr = 3;
+  string client_addr = 4;
+  string admin_addr = 5;
+  string metrics_addr = 6;
+}
+
+message ShardInfo {
+  string shard_id = 1;
+  repeated PeerInfo replicas = 2;
+  string leader_id = 3;
+}
+
+message GetClusterInfoRequest {}
+
+message GetClusterInfoResponse {
+  repeated PeerInfo nodes = 1;
+  repeated ShardInfo shards = 2;
+}
+
+message GetShardMapRequest {}
+
+message GetShardMapResponse {
+  uint32 shard_count = 1;
+  repeated ShardInfo shards = 2;
+}
+
+message GetNodeStatusRequest {}
+
+message GetNodeStatusResponse {
+  string node_id = 1;
+  string shard_id = 2;
+  string role = 3;
+  uint64 term = 4;
+  uint64 commit_index = 5;
+  uint64 applied_index = 6;
+  string leader_id = 7;
+  string leader_addr = 8;
+}
